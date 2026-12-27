@@ -2,7 +2,7 @@
 {
     "top_k": 3,
     "thresholds": {
-        "precision_at_k": 0.40,
+        "precision_at_k": 0.50,
         "recall_at_k": 0.90,
         "mrr": 0.90
     }
