@@ -1,0 +1,32 @@
+
+[
+    {
+        "id": "Q001",
+        "question": "How long does a credit card refund take?",
+        "relevant_chunk_ids": [
+            "novacart-chunk-9"
+        ]
+    },
+    {
+        "id": "Q002",
+        "question": "How long does standard delivery take?",
+        "relevant_chunk_ids": [
+            "novacart-chunk-12"
+        ]
+    },
+    {
+        "id": "Q003",
+        "question": "Can I cancel an order that has already been dispatched?",
+        "relevant_chunk_ids": [
+            "novacart-chunk-2"
+        ]
+    },
+    {
+        "id": "Q004",
+        "question": "What should I do if money was deducted but no order exists?",
+        "relevant_chunk_ids": [
+            "novacart-chunk-1",
+            "novacart-chunk-3"
+        ]
+    }
+]

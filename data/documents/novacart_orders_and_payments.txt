@@ -1,0 +1,45 @@
+NOVACART CUSTOMER SUPPORT KNOWLEDGE BASE Document: Orders,
+Cancellations, and Payments Version: 1.0 Effective date: 1 December 2026
+
+1.  Order confirmation When an order is successfully placed, NovaCart
+    creates an order number and sends an order confirmation email.
+    Customers can also find the order under Orders in their account.
+
+If payment was deducted but no order appears, support must not ask the
+customer to place the order again immediately. Support should first
+collect the payment reference, transaction time, amount, and registered
+email address, then escalate the case to the payments team.
+
+2.  Order cancellation Customers may request cancellation while an order
+    is in the Processing state. Cancellation is not guaranteed until the
+    order status changes to Cancelled.
+
+Orders that have been packed or dispatched generally cannot be
+cancelled. In that situation, support should explain the return process
+and check whether the item is eligible under the Returns and Refunds
+Policy.
+
+3.  Payment methods NovaCart currently supports major credit and debit
+    cards, UPI, and NovaCart store credit in supported regions. The
+    payment methods available to a particular customer are displayed at
+    checkout.
+
+4.  Failed payments If a payment fails, the order is not confirmed. A
+    temporary bank or UPI hold may appear even when NovaCart has not
+    received the payment. Such holds are normally released by the bank
+    or payment provider according to its own processing timelines.
+
+Support must not guarantee when a bank will release a temporary hold. If
+the amount remains debited and no order exists after 24 hours, support
+should collect the transaction details and escalate to the payments
+team.
+
+5.  Partial payments and split tender NovaCart does not currently
+    support splitting a single order across multiple cards. Where store
+    credit is available, the checkout page will show whether it can be
+    combined with another supported payment method.
+
+6.  Support verification Before discussing order-specific information,
+    support must verify the customer’s identity using the approved
+    account verification process. Never request a full card number, card
+    security code, account password, or one-time password.

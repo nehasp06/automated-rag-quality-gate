@@ -1,0 +1,46 @@
+NOVACART CUSTOMER SUPPORT KNOWLEDGE BASE Document: Returns and Refunds
+Policy Version: 1.0 Effective date: 1 December 2026
+
+1.  Return eligibility Customers may return most unused physical
+    products within 30 calendar days after delivery. The product must be
+    in its original condition and include all accessories, manuals, and
+    packaging where practical.
+
+The following items are not eligible for a standard change-of-mind
+return: - Personalised or custom-made products. - Perishable goods. -
+Digital gift cards. - Products marked as final sale on the product page.
+
+A damaged, defective, or incorrect item may still qualify for a return
+or replacement even if it belongs to one of the categories above. Such
+cases must be reviewed by customer support.
+
+2.  How to request a return Customers must sign in to their NovaCart
+    account, open Orders, select the relevant order, and choose Request
+    a Return. They must select a reason and submit the request.
+
+If the return option is not available, the customer should contact
+support with the order number and a description of the issue. Support
+must verify the delivery date and product category before advising the
+customer.
+
+3.  Refund method and timing After the returned item passes inspection,
+    NovaCart initiates the refund to the original payment method.
+
+-   Credit or debit card: usually 5 to 7 business days after refund
+    initiation.
+-   UPI: usually 2 to 4 business days after refund initiation.
+-   NovaCart store credit: usually within 24 hours after refund
+    approval.
+
+The time taken by a bank or payment provider is outside NovaCart’s
+control. Support must not promise an exact date.
+
+4.  Return shipping For damaged, defective, or incorrect items, NovaCart
+    provides a prepaid return label. For a change-of-mind return, the
+    customer is responsible for return shipping unless the product page
+    states otherwise.
+
+5.  Important support rule Never tell a customer that a refund has been
+    completed merely because a return request was submitted. A return
+    request, receipt of the returned parcel, inspection approval, and
+    refund initiation are separate stages.
