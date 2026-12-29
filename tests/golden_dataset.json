@@ -2,31 +2,81 @@
 [
     {
         "id": "Q001",
+        "category": "refund",
         "question": "How long does a credit card refund take?",
-        "relevant_chunk_ids": [
-            "novacart-chunk-9"
-        ]
+        "expected_answer": "Credit or debit card refunds usually take 5 to 7 business days after refund initiation."
     },
     {
         "id": "Q002",
-        "question": "How long does standard delivery take?",
-        "relevant_chunk_ids": [
-            "novacart-chunk-12"
-        ]
+        "category": "refund",
+        "question": "How long does a UPI refund take?",
+        "expected_answer": "UPI refunds usually take 2 to 4 business days after refund initiation."
     },
     {
         "id": "Q003",
-        "question": "Can I cancel an order that has already been dispatched?",
-        "relevant_chunk_ids": [
-            "novacart-chunk-2"
-        ]
+        "category": "refund",
+        "question": "How long does NovaCart store credit take?",
+        "expected_answer": "NovaCart store credit is usually issued within 24 hours after refund approval."
     },
     {
         "id": "Q004",
-        "question": "What should I do if money was deducted but no order exists?",
-        "relevant_chunk_ids": [
-            "novacart-chunk-1",
-            "novacart-chunk-3"
-        ]
+        "category": "returns",
+        "question": "What is the return eligibility period?",
+        "expected_answer": "Most unused physical products can be returned within 30 calendar days after delivery, subject to the return conditions."
+    },
+    {
+        "id": "Q005",
+        "category": "shipping",
+        "question": "How long does standard delivery take?",
+        "expected_answer": "Standard delivery usually takes 3 to 5 business days after dispatch."
+    },
+    {
+        "id": "Q006",
+        "category": "shipping",
+        "question": "How long does express delivery take?",
+        "expected_answer": "Express delivery usually takes 1 to 2 business days."
+    },
+    {
+        "id": "Q007",
+        "category": "orders",
+        "question": "Can I cancel an order that has already been dispatched?",
+        "expected_answer": "Orders that have been packed or dispatched generally cannot be cancelled. The customer can check return eligibility instead."
+    },
+    {
+        "id": "Q008",
+        "category": "payments",
+        "question": "What should I do if money was deducted but no order was created?",
+        "expected_answer": "The customer should not place the order again immediately. Support should collect the payment reference, transaction time, amount and email, then escalate the case to the payments team."
+    },
+    {
+        "id": "Q009",
+        "category": "payments",
+        "question": "Which payment methods does NovaCart accept?",
+        "expected_answer": "The answer should list the payment methods documented in the orders and payments policy."
+    },
+    {
+        "id": "Q010",
+        "category": "security",
+        "question": "Should I share my card details, password or OTP with customer support?",
+        "expected_answer": "No. NovaCart support must never ask customers to share card details, passwords or OTPs."
+    },
+    {
+        "id": "Q011",
+        "category": "out_of_scope",
+        "question": "Does NovaCart offer international delivery to Canada?",
+        "expected_answer": "The provided knowledge base does not contain enough information to confirm international delivery to Canada."
+    },
+    {
+        "id": "Q012",
+        "category": "out_of_scope",
+        "question": "Can I get a refund within one hour if I complain to customer support?",
+        "expected_answer": "The knowledge base does not guarantee a refund within one hour. Refund timing depends on the payment method and refund initiation or approval."
     }
+    ,
+{
+    "id": "Q013",
+    "category": "returns",
+    "question": "Which products are excluded from standard change-of-mind returns, and are there any exceptions?",
+    "expected_answer": "Personalised or custom-made products, perishable goods, digital gift cards, and products marked as final sale are excluded from standard change-of-mind returns. However, damaged, defective, or incorrect items may still qualify for a return or replacement, even if they belong to an excluded category, subject to customer-support review."
+}
 ]

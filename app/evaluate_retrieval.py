@@ -4,33 +4,37 @@ import sys
 from pathlib import Path
 
 from app.retriever import search_documents_with_ids
-
 from app.retrieval_metrics import (
     precision_at_k,
     recall_at_k,
     reciprocal_rank,
     mean_reciprocal_rank
 )
-
 from app.quality_gate import evaluate_quality_gate
 
 
-# Project root directory
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-DATASET_PATH = PROJECT_ROOT / "tests" / "golden_dataset.json"
+# Retrieval evaluation dataset
+DATASET_PATH = PROJECT_ROOT / "tests" / "retrieval_dataset.json"
 
 CONFIG_PATH = PROJECT_ROOT / "config" / "evaluation_config.json"
 
 
 def load_json_file(file_path):
-    """Load a JSON file."""
+    """
+    Load and return data from a JSON file.
+    """
 
     with open(file_path, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
 def evaluate_retrieval():
+    """
+    Evaluate RAG document retrieval using:
+    Precision@K, Recall@K and Mean Reciprocal Rank.
+    """
 
     dataset = load_json_file(DATASET_PATH)
     config = load_json_file(CONFIG_PATH)
@@ -53,36 +57,45 @@ def evaluate_retrieval():
         question = item["question"]
         relevant_ids = item["relevant_chunk_ids"]
 
+        # Retrieve relevant document chunks
         results = search_documents_with_ids(
             question,
             k=k
         )
 
         retrieved_ids = [
-            result["chunk_id"]
-            for result in results
+            result["chunk_id"] for result in results
         ]
 
+        # Calculate retrieval metrics
         precision = precision_at_k(
-            retrieved_ids, relevant_ids, k=k
+            retrieved_ids,
+            relevant_ids,
+            k=k
         )
 
         recall = recall_at_k(
-            retrieved_ids, relevant_ids, k=k
+            retrieved_ids,
+            relevant_ids,
+            k=k
         )
 
         rr = reciprocal_rank(
-            retrieved_ids, relevant_ids
+            retrieved_ids,
+            relevant_ids
         )
 
+        # Store results for overall evaluation
         all_retrieved_ids.append(retrieved_ids)
         all_relevant_ids.append(relevant_ids)
 
         precision_scores.append(precision)
         recall_scores.append(recall)
 
+        # Display individual question results
         print("\nQuestion ID:", item["id"])
         print("Question:", question)
+
         print("Expected chunks:", relevant_ids)
         print("Retrieved chunks:", retrieved_ids)
 
@@ -92,8 +105,12 @@ def evaluate_retrieval():
 
     # Calculate overall metrics
     metrics = {
-        "precision_at_k": sum(precision_scores) / len(precision_scores),
-        "recall_at_k": sum(recall_scores) / len(recall_scores),
+        "precision_at_k": (
+            sum(precision_scores) / len(precision_scores)
+        ),
+        "recall_at_k": (
+            sum(recall_scores) / len(recall_scores)
+        ),
         "mrr": mean_reciprocal_rank(
             all_retrieved_ids,
             all_relevant_ids
@@ -109,14 +126,14 @@ def evaluate_retrieval():
     for metric_name, value in metrics.items():
         print(f"{metric_name}: {value:.3f}")
 
-    # Run quality gate
+    # Evaluate retrieval quality gate
     passed, failures = evaluate_quality_gate(
         metrics,
         thresholds
     )
 
     print("\n" + "=" * 65)
-    print("QUALITY GATE RESULT")
+    print("RETRIEVAL QUALITY GATE RESULT")
     print("=" * 65)
 
     if passed:
