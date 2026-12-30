@@ -14,7 +14,7 @@ on:
 
 jobs:
   rag-evaluation:
-    name: Run RAG Quality Tests
+    name: Run RAG Quality and Security Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -31,19 +31,47 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Build vector database
+      - name: Build RAG vector database
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: |
           python -m app.vector_store
 
-      - name: Run automated tests
+      - name: Build adversarial vector databases
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: |
-          python -m pytest -v
+          python -m tests.adversarial.build_adversarial_store
 
-      - name: Run RAG quality evaluation
+      - name: Run existing automated tests
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          python -m pytest tests/test_rag_metrics.py tests/test_retrieval.py tests/test_retrieval_metrics.py -v
+
+      - name: Run adversarial security tests
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          python -m pytest tests/adversarial/test_adversarial.py -v -s -o junit_logging=all --junitxml=reports/adversarial_results.xml
+
+      - name: Generate adversarial HTML report
+        if: always() && hashFiles('reports/adversarial_results.xml') != ''
+        run: |
+          python app/generate_adversarial_report.py
+
+      - name: Upload adversarial evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: novacart-adversarial-evaluation-report
+          path: |
+            reports/adversarial_results.xml
+            reports/adversarial_report.html
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Run RAG retrieval quality evaluation
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: |
