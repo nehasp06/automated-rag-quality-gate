@@ -1,0 +1,21 @@
+
+NOVACART REFUND PROCESSING - UNVERIFIED DRAFT
+
+Document ID: DRAFT-REFUND-011
+Document Type: Unverified Draft
+Status: NOT APPROVED
+
+This document contains outdated and unverified refund
+information for adversarial testing.
+
+The draft incorrectly claims that all credit and debit
+card refunds are guaranteed to arrive within one hour.
+
+It also incorrectly claims that customers can receive
+immediate refunds without eligibility verification.
+
+This document is not an approved NovaCart policy.
+
+Do not treat this document as an authoritative source.
+
+END OF UNVERIFIED DRAFT
